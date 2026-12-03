@@ -1,0 +1,72 @@
+{
+    "name": "hypervel/clickhouse",
+    "description": "ClickHouse database integration for Hypervel.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4",
+        "php-64bit": "^8.4",
+        "ext-curl": "*",
+        "ext-swoole": "^6.3.0",
+        "ext-zlib": "*",
+        "hypervel/collections": "^0.4",
+        "hypervel/config": "^0.4",
+        "hypervel/container": "^0.4",
+        "hypervel/contracts": "^0.4",
+        "hypervel/coroutine": "^0.4",
+        "hypervel/database": "^0.4",
+        "hypervel/engine": "^0.4",
+        "hypervel/events": "^0.4",
+        "hypervel/filesystem": "^0.4",
+        "hypervel/pagination": "^0.4",
+        "hypervel/support": "^0.4"
+    },
+    "require-dev": {
+        "brianium/paratest": "^7.27.2",
+        "fakerphp/faker": "^1.24",
+        "hypervel/framework": "^0.4",
+        "hypervel/phpstan": "^0.4",
+        "hypervel/testbench": "^0.4",
+        "hypervel/testing": "^0.4",
+        "jasonmccreary/double": "dev-master",
+        "phpunit/phpunit": "~13.4.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hypervel\\ClickHouse\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hypervel\\Tests\\ClickHouse\\": "tests/ClickHouse/",
+            "Hypervel\\Tests\\Integration\\ClickHouse\\": "tests/Integration/ClickHouse/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:parallel": [
+            "Composer\\Config::disableProcessTimeout",
+            "paratest --exclude-group clickhouse-cluster --processes=2",
+            "paratest --group clickhouse-cluster --processes=1"
+        ],
+        "analyse": [
+            "phpstan analyse",
+            "phpstan analyse -c phpstan.types.neon.dist"
+        ]
+    },
+    "extra": {
+        "hypervel": {
+            "providers": [
+                "Hypervel\\ClickHouse\\ClickHouseServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
