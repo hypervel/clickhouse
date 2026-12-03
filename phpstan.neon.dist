@@ -1,0 +1,15 @@
+parameters:
+    level: 5
+    paths:
+        - src
+    tmpDir: .cache/phpstan
+    noUntypedConfigReads: true
+    inferPrivatePropertyTypeFromConstructor: true
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # These factories preserve the caller's subclass through late static binding.
+        -
+            identifier: new.static
+            paths:
+                - src/Client/UploadReader.php
+                - src/Connection.php
